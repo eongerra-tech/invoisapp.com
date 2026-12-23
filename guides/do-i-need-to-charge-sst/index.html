@@ -22,7 +22,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;1,8..60,400&amp;display=swap"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/guide.css?v=2026-11-07">
-<link rel="stylesheet" href="/assets/nav.css">
+<link rel="stylesheet" href="/assets/nav.css?v=2026-12-23c">
 <meta property="og:site_name" content="Invois">
 <meta property="og:locale" content="en_MY">
 <meta property="og:type" content="article">
@@ -148,11 +148,22 @@
     <a class="brand-sub" href="/guides/">Guides</a>
   </div>
   <div class="nav-end">
-    <nav class="lang" aria-label="Language"><a href="/guides/do-i-need-to-charge-sst/" hreflang="en" lang="en" aria-current="true">EN</a><span class="sep" aria-hidden="true">/</span><a href="/ms/guides/perlu-caj-sst/" hreflang="ms" lang="ms">BM</a><span class="sep" aria-hidden="true">/</span><a href="/zh/guides/do-i-need-to-charge-sst/" hreflang="zh-Hans" lang="zh-Hans">中文</a></nav>
+    <details class="region">
+      <summary aria-label="EN, change language"><svg class="globe" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4.500 5 4.500 13 0 18M12 3c-4.500 5-4.500 13 0 18"/></svg><span>EN</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="region-panel">
+      <p class="region-h">Language</p>
+      <nav aria-label="Language">
+        <a href="/guides/do-i-need-to-charge-sst/" hreflang="en" lang="en" aria-current="true">English</a>
+        <a href="/ms/guides/perlu-caj-sst/" hreflang="ms" lang="ms">Bahasa Melayu</a>
+        <a href="/zh/guides/do-i-need-to-charge-sst/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+      </nav>
+      </div>
+    </details>
     <a class="pill-btn" href="https://play.google.com/store/apps/details?id=com.invoisapp&amp;referrer=utm_source%3Dinvoisapp.com%26utm_medium%3Dwebsite%26utm_campaign%3Dguide_header_en">Get the app</a>
   </div>
 </div>
 </header>
+<script src="/assets/nav.js?v=2026-12-23" defer></script>
 
 <main class="wrap story-wrap">
 <article class="prose story">
@@ -274,7 +285,7 @@
   <div class="foot-top">
     <div class="foot-brand">
       <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="26" height="26"><span>Invois</span></a>
-      <p>For anyone in Malaysia who quotes and bills their own work.</p>
+      <p>For anyone who quotes and bills their own work.</p>
     </div>
     <nav class="foot-col" aria-label="Product">
       <p class="foot-h">Product</p>

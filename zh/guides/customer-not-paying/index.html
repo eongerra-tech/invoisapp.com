@@ -22,7 +22,7 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Figtree:wght@400;500;600;700&amp;display=swap"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/guide.css?v=2026-11-07">
-<link rel="stylesheet" href="/assets/nav.css">
+<link rel="stylesheet" href="/assets/nav.css?v=2026-12-23c">
 <meta property="og:site_name" content="Invois">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:type" content="article">
@@ -156,11 +156,22 @@
     <a class="brand-sub" href="/zh/guides/">指南</a>
   </div>
   <div class="nav-end">
-    <nav class="lang" aria-label="语言"><a href="/guides/customer-not-paying/" hreflang="en" lang="en">EN</a><span class="sep" aria-hidden="true">/</span><a href="/ms/guides/pelanggan-tidak-bayar/" hreflang="ms" lang="ms">BM</a><span class="sep" aria-hidden="true">/</span><a href="/zh/guides/customer-not-paying/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a></nav>
+    <details class="region">
+      <summary aria-label="中文，更换语言"><svg class="globe" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4.500 5 4.500 13 0 18M12 3c-4.500 5-4.500 13 0 18"/></svg><span>中文</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="region-panel">
+      <p class="region-h">语言</p>
+      <nav aria-label="语言">
+        <a href="/guides/customer-not-paying/" hreflang="en" lang="en">English</a>
+        <a href="/ms/guides/pelanggan-tidak-bayar/" hreflang="ms" lang="ms">Bahasa Melayu</a>
+        <a href="/zh/guides/customer-not-paying/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a>
+      </nav>
+      </div>
+    </details>
     <a class="pill-btn" href="https://play.google.com/store/apps/details?id=com.invoisapp&amp;referrer=utm_source%3Dinvoisapp.com%26utm_medium%3Dwebsite%26utm_campaign%3Dguide_header_zh">下载 App</a>
   </div>
 </div>
 </header>
+<script src="/assets/nav.js?v=2026-12-23" defer></script>
 
 <main class="wrap story-wrap">
 <article class="prose story">
@@ -271,7 +282,7 @@
   <div class="foot-top">
     <div class="foot-brand">
       <a class="brand" href="/zh/"><img src="/assets/logo.svg" alt="" width="26" height="26"><span>Invois</span></a>
-      <p>适合在马来西亚自己报价、自己开单的人。</p>
+      <p>适合自己报价、自己开单的人。</p>
     </div>
     <nav class="foot-col" aria-label="产品">
       <p class="foot-h">产品</p>

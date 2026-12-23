@@ -32,6 +32,7 @@ Pages settings → Source must be **GitHub Actions** (not "Deploy from a branch"
 GitHub Pages lets browsers keep a file for 10 minutes. The homepages load `landing.css` and `landing-mobile.css` with a
 `?v=` date: bump it on all three homepages (`index.html`, `ms/index.html`, `zh/index.html`) whenever either file
 changes, or visitors see the new HTML with the old styles (a 2 × 2 grid showed as 3 + 1, 2026-11-19).
+`nav.css` and `nav.js` (header + footer, every page) work the same way: bump their `?v=` on all pages when they change.
 
 ## Writing a guide
 
@@ -41,7 +42,7 @@ language and keep this markup; each piece fails quietly (falls back to plain sty
 ```html
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/guide.css?v=2026-11-07">  <!-- bump ?v= on every page whenever guide.css changes, or browsers keep the old file -->
-<link rel="stylesheet" href="/assets/nav.css">
+<link rel="stylesheet" href="/assets/nav.css?v=2026-12-23c">
 <!-- en / ms only: add Source Serif 4 to the Google Fonts URL (all 3 font links). zh pages use system CJK fonts -->
 
 <main class="wrap story-wrap">

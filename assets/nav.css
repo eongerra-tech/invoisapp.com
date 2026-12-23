@@ -1,6 +1,6 @@
 /* Site header + footer, shared by the homepages (home.css) and the guides (site.css + guide.css).
    They carry their own palette and type so they render the same whatever the page tokens are.
-   Header: one frame everywhere (logo, language switch, Get-the-app pill); the homepages show section
+   Header: one frame everywhere (logo, country/language button, Get-the-app pill); the homepages show section
    links in the middle, the guides show "Invois | Guides" plus a link back to the app. */
 .site-head, .site-foot {
   --ink: #22304a; --ink-soft: #425466; --line: #e6e9ef; --white: #fff; --paper: #f6f8fb;
@@ -12,53 +12,79 @@ html:lang(zh-Hans) .site-head, html:lang(zh-Hans) .site-foot { font-family: "Fig
 .site-head img, .site-foot img { display: block; }
 
 /* ───── header ───── */
-/* A slim 64px bar: logo on the left; everything else grouped on the right — section links (homepages) and Guides,
-   then the language links (EN / BM / 中文), then Get the app — with thin dividers between the three groups. */
+/* A 72px bar (60px on phones): logo, section links + Guides (homepages), then one country/language button and Get the app. */
 .site-head { padding: 0; margin: 0; border: 0; border-bottom: 1px solid var(--line); background: var(--white); font-size: 16px; }
-.site-head .nav { max-width: 1248px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; gap: 28px; }
+.site-head .nav { max-width: 1248px; margin: 0 auto; padding: 0 24px; height: 72px; display: flex; align-items: center; gap: 24px; }
+/* homepages: logo left, section links in the true middle, country/language + Get the app right */
+.site-head .nav-home { max-width: 1200px; display: grid; grid-template-columns: 1fr auto 1fr; }
+.nav-home .brand { justify-self: start; }
+.nav-home .nav-end { justify-self: end; }
 
 .brand { display: flex; align-items: center; gap: 8px; margin-right: auto; color: var(--ink); }
 .brand:hover { color: var(--ink); }
-.site-head .brand img { width: 26px; height: 26px; }
+.site-head .brand img { width: 30px; height: 30px; }
+.site-head .brand span { font-size: 22px; }
 .brand span { font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif; font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
 
 /* guides: "Invois | Guides" */
 .brand-group { display: flex; align-items: center; gap: 12px; min-width: 0; margin-right: auto; }
 .brand-group .brand { margin-right: 0; }
-.brand-sep { width: 1px; height: 18px; background: #d5d9e3; }
-.brand-sub { font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+.brand-sep { width: 1px; height: 20px; background: #d5d9e3; }
+.brand-sub { font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
 .brand-sub:hover { color: var(--brand-deep); }
 html:lang(zh-Hans) .brand-sub { font-family: inherit; letter-spacing: 0; }
 
-/* homepages: in-page section links, then Guides (first in .nav-end) styled the same */
-.nav-links { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+/* homepages: in-page section links, then Guides styled the same */
+.nav-links { display: flex; align-items: center; gap: 30px; font-size: 15px; font-weight: 500; }
 .nav-links a { color: var(--ink-soft); white-space: nowrap; }
 .nav-links a:hover { color: var(--ink); }
 
-.nav-end { display: flex; align-items: center; gap: 20px; }
+.nav-end { display: flex; align-items: center; gap: 12px; }
 .nav-guides, .nav-about { display: inline-flex; align-items: center; min-height: 36px; font-size: 15px; font-weight: 500; color: var(--ink-soft); white-space: nowrap; }
 .nav-guides:hover, .nav-about:hover { color: var(--ink); }
 
-/* language: plain text links, the current one dark, separated by slashes; a thin divider on each side */
-.lang { display: flex; align-items: center; gap: 6px; padding: 0 20px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); font-size: 14px; font-weight: 600; line-height: 1; }
-.lang a { padding: 6px 0; color: #9aa1b4; white-space: nowrap; }
-.lang a:hover { color: var(--ink); }
-.lang a[aria-current] { color: var(--ink); }
-.lang .sep { color: #c9cede; font-weight: 400; }
-.nav-end > .lang:first-child { padding-left: 0; border-left: 0; }
+/* country + language: one button (<details>) that opens a panel; homepages show the country's flag and both lists,
+   guides show a globe and the languages only. The flag stands for the country, never for the language.
+   Works without JS; nav.js only adds closing on an outside click / Esc. */
+.region { position: relative; }
+.region summary { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px; border-radius: 8px; color: var(--ink); font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; list-style: none; user-select: none; transition: color 0.15s; }
+.region summary::-webkit-details-marker { display: none; }
+/* no box: it reads like the nav links beside it, so Get the app stays the only button */
+.region summary:hover, .region summary:hover .chev, .region summary:hover .globe { color: var(--brand-dark); }
+.region summary:focus-visible, .region-panel a:focus-visible { outline: 2px solid #635bff; outline-offset: 2px; }
+.region .chev, .region .globe { flex-shrink: 0; color: #5e6781; }
+.region .chev { transition: transform 0.15s; }
+.region[open] .chev { transform: rotate(180deg); }
+/* flags are inline so a country switch never waits for, or flashes, an image */
+.flag-my { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 14'%3E%3Cpath fill='%23fff' d='M0 0h21v14H0z'/%3E%3Cpath d='M0 .5h21M0 2.5h21M0 4.5h21M0 6.5h21M0 8.5h21M0 10.5h21M0 12.5h21' stroke='%23c00'/%3E%3Cpath fill='%23010066' d='M0 0h13v8H0z'/%3E%3Cpath d='M7.4 1.3A3 3 0 1 0 7.4 6.7 2.7 2.7 0 1 1 7.4 1.3Z' fill='%23fc0'/%3E%3Cpolygon fill='%23fc0' points='9.60,1.50 9.91,2.64 10.68,1.75 10.47,2.91 11.55,2.44 10.86,3.39 12.04,3.44 11.00,4.00 12.04,4.56 10.86,4.61 11.55,5.56 10.47,5.09 10.68,6.25 9.91,5.36 9.60,6.50 9.29,5.36 8.52,6.25 8.73,5.09 7.65,5.56 8.34,4.61 7.16,4.56 8.20,4.00 7.16,3.44 8.34,3.39 7.65,2.44 8.73,2.91 8.52,1.75 9.29,2.64'/%3E%3C/svg%3E"); }
+.flag-sg { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 14'%3E%3Cpath fill='%23fff' d='M0 0h21v14H0z'/%3E%3Cpath fill='%23ee2536' d='M0 0h21v7H0z'/%3E%3Cg fill='%23fff'%3E%3Cpath d='M5.2 1.1A2.55 2.55 0 1 0 5.2 6.1 2.75 2.75 0 0 1 5.2 1.1Z'/%3E%3Cpolygon points='7.10,1.53 7.25,1.94 7.69,1.96 7.35,2.23 7.46,2.65 7.10,2.41 6.74,2.65 6.85,2.23 6.51,1.96 6.95,1.94'/%3E%3Cpolygon points='8.48,2.53 8.63,2.94 9.07,2.96 8.73,3.23 8.84,3.65 8.48,3.41 8.11,3.65 8.23,3.23 7.89,2.96 8.33,2.94'/%3E%3Cpolygon points='7.95,4.15 8.11,4.56 8.54,4.58 8.20,4.85 8.32,5.27 7.95,5.03 7.59,5.27 7.71,4.85 7.36,4.58 7.80,4.56'/%3E%3Cpolygon points='6.25,4.15 6.40,4.56 6.84,4.58 6.49,4.85 6.61,5.27 6.25,5.03 5.88,5.27 6.00,4.85 5.66,4.58 6.09,4.56'/%3E%3Cpolygon points='5.72,2.53 5.87,2.94 6.31,2.96 5.97,3.23 6.09,3.65 5.72,3.41 5.36,3.65 5.47,3.23 5.13,2.96 5.57,2.94'/%3E%3C/g%3E%3C/svg%3E"); }
+.site-head .flag { display: block; flex-shrink: 0; width: 21px; height: 14px; background-size: cover; border-radius: 2px; box-shadow: 0 0 0 0.5px rgba(20, 24, 58, 0.25); }
+/* market.js puts data-market="SG" on <html>; Malaysia is the page as shipped */
+.site-head .region [data-flag="SG"], html[data-market="SG"] .site-head .region [data-flag="MY"] { display: none; }
+html[data-market="SG"] .site-head .region [data-flag="SG"] { display: block; }
+/* the panel is plain on purpose: no dividers, no row backgrounds. Current = bold + tick, hover = brand colour, groups = space */
+.region-panel { position: absolute; z-index: 30; top: calc(100% + 8px); right: 0; width: 232px; box-sizing: border-box; padding: 18px 20px 14px; border-radius: 14px; background: var(--white); box-shadow: 0 0 0 1px rgba(20, 24, 58, 0.06), 0 18px 40px -12px rgba(20, 24, 58, 0.28); }
+.region-h { margin: 0 0 4px; font-size: 13px; font-weight: 500; line-height: 1.4; color: #5e6781; }
+.region-panel nav + .region-h { margin-top: 18px; }
+.region-panel a { display: flex; align-items: center; gap: 10px; min-height: 40px; border-radius: 6px; color: var(--ink-soft); font-size: 15px; font-weight: 500; transition: color 0.15s; }
+.region-panel a:hover { color: var(--brand-dark); }
+.region-panel a[aria-current] { color: var(--ink); font-weight: 700; }
+.region-panel a[aria-current]::after { content: ""; width: 5px; height: 10px; margin: -3px 3px 0 auto; border: solid var(--brand-dark); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+@media (max-width: 520px) { .region-panel a { min-height: 44px; } .region summary { padding-right: 0; } }
 
-.pill-btn { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 600; font-size: 15px; white-space: nowrap; }
+.pill-btn { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 600; font-size: 15px; white-space: nowrap; }
 .pill-btn:hover { color: #fff; background: #2d3d5c; }
 
 /* five section links + Guides (BM labels are the longest) need ~1100px at a 20px gap; below that they hide */
-@media (max-width: 1180px) { .site-head .nav { gap: 20px; } .nav-links { gap: 20px; } .nav-end { gap: 16px; } .lang { padding: 0 16px; } }
-@media (max-width: 1100px) { .nav-links, .nav-guides { display: none; } .nav-end > .lang { padding-left: 0; border-left: 0; } }
+@media (max-width: 1180px) { .nav-links { gap: 22px; } }
+@media (max-width: 1100px) { .nav-links { display: none; } .site-head .nav-home { display: flex; } }
 @media (max-width: 760px) { .nav-about { display: none; } }
 @media (max-width: 520px) {
-  .site-head .nav { padding: 0 20px; gap: 12px; }
-  .lang { gap: 5px; padding: 0; border: 0; font-size: 14px; }
+  .site-head .nav { height: 60px; padding: 0 20px; gap: 12px; }
+  .site-head .brand img { width: 28px; height: 28px; }
+  .site-head .brand span { font-size: 20px; }
   .brand-group { gap: 8px; }
-  .brand-sub { font-size: 16px; }
+  .brand-sub { font-size: 17px; }
   /* phones: no Get the app in the header; the hero and the bottom of each page have the store badges */
   .pill-btn { display: none; }
 }
